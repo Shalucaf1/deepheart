@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepheart · Beta cerrada en Android</title>
+<meta name="description" content="Roguelike de acción para Android. Apúntate a la beta cerrada de Deepheart.">
+<meta property="og:title" content="Deepheart · Beta cerrada en Android">
+<meta property="og:description" content="Roguelike de acción para Android. Apúntate gratis a la beta cerrada.">
+<meta property="og:image" content="https://shalucaf1.github.io/deepheart/beta/fondo.jpg">
+<meta property="og:url" content="https://shalucaf1.github.io/deepheart/beta/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: "New Rocker"; src: url("fuentes/NewRocker-Regular.ttf"); }
+  @font-face { font-family: "Lilita One"; src: url("fuentes/LilitaOne-Regular.ttf"); }
+  @font-face { font-family: "Fredoka"; src: url("fuentes/Fredoka.ttf"); font-weight: 300 700; }
+  :root { --noche: #0d1226; --pizarra: #1c2030; --piedra: #2e3449; --crema: #fff4dc; --texto: #dfe3ef;
+          --suave: #a9b3cc; --fuego: #ffab4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--noche); color: var(--texto); font: 500 17px/1.5 Fredoka, system-ui, sans-serif; }
+  a { color: var(--fuego); }
+
+  /* Portada: la ilustración del título oscurecida, el logo y los dos botones. */
+  .portada { position: relative; text-align: center; padding-bottom: 40px; }
+  .arte { height: clamp(250px, 60vw, 560px);
+          background: linear-gradient(#0d1226aa, #0d122600 30%, #0d122600 50%, #0d1226e6 86%, #0d1226),
+                      url("fondo.jpg") center 22% / cover; }
+  .contenido { position: relative; margin-top: clamp(-90px, -9vw, -50px); padding: 0 18px;
+               display: flex; flex-direction: column; align-items: center; }
+  .estudio { position: absolute; top: 14px; left: 0; right: 0; font-size: 13px; color: var(--crema); letter-spacing: 1px;
+             text-shadow: 0 2px 4px #000; }
+  .logo { font-family: "New Rocker"; font-size: clamp(56px, 15vw, 120px); line-height: 1; color: var(--crema);
+          -webkit-text-stroke: clamp(7px, 1.6vw, 12px) var(--noche); paint-order: stroke fill;
+          filter: drop-shadow(0 8px 0 #0009); animation: respira 2.8s ease-in-out infinite; }
+  .logo span { color: var(--fuego); }
+  @keyframes respira { 0%,100% { transform: scale(1.03,.98) rotate(-1deg); } 50% { transform: scale(.99,1.02) rotate(1deg); } }
+  .lema { font: clamp(18px, 4.6vw, 26px) "Lilita One"; color: #ffd9a0; letter-spacing: 3px; margin: 4px 0 14px;
+          -webkit-text-stroke: 6px var(--noche); paint-order: stroke fill; }
+  .insignia { display: inline-block; font: 15px "Lilita One"; letter-spacing: 1px; color: #fff;
+              border: 16px solid transparent; border-image: url("ui/etiqueta_verde.svg") 22 fill / 16px stretch;
+              padding: 0 4px; margin-bottom: 18px; }
+  .insignia b { -webkit-text-stroke: 5px #2d5e1f; paint-order: stroke fill; margin: -16px 0; display: inline-block; }
+  .frase { max-width: 460px; margin: 0 auto 22px; color: var(--texto); font-size: 18px; }
+
+  /* Botones del juego (9-slice 28/24/28/30): verde = avanzar, azul = secundario. */
+  .botones { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 360px; }
+  .btn { display: flex; align-items: center; justify-content: center; height: 84px; text-decoration: none;
+         border-style: solid; border-width: 24px 28px 30px; border-color: transparent;
+         border-image: var(--pieza) 24 28 30 28 fill / 24px 28px 30px stretch; transition: transform .12s; }
+  .btn span { font: 26px "Lilita One"; color: #fff; -webkit-text-stroke: 6px var(--tono); paint-order: stroke fill;
+              margin-top: -4px; white-space: nowrap; }
+  .btn:active { --pieza: var(--pulsado); }
+  .btn:active span { margin-top: 2px; }
+  .verde { --pieza: url("ui/verde.svg"); --pulsado: url("ui/verde_pulsado.svg"); --tono: #2d5e1f; }
+  .azul { --pieza: url("ui/azul.svg"); --pulsado: url("ui/azul_pulsado.svg"); --tono: #134f59; }
+  .botones small { color: var(--suave); font-size: 14px; margin-top: 2px; }
+
+  section { max-width: 980px; margin: 0 auto; padding: 40px 18px; }
+  h2 { font: 30px "Lilita One"; color: var(--crema); text-align: center; margin: 0 0 22px;
+       -webkit-text-stroke: 6px var(--noche); paint-order: stroke fill; }
+
+  /* Tarjetas en panel oscuro (9-slice de 44, montura de acero). */
+  .panel { border: 30px solid transparent; border-image: url("ui/panel_oscuro.svg") 44 fill / 30px stretch; }
+  .pasos { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: paso; }
+  .paso { counter-increment: paso; display: flex; gap: 12px; align-items: flex-start; margin: -10px; }
+  .paso::before { content: counter(paso); flex: none; width: 40px; height: 40px; border-radius: 50%;
+                  background: radial-gradient(circle at 35% 30%, #ffc27a, #ff9a2a 60%, #c0600c); box-shadow: 0 3px 0 #7e3e06;
+                  font: 24px/40px "Lilita One"; color: #fff; text-align: center; -webkit-text-stroke: 5px #7e3e06; paint-order: stroke fill; }
+  .paso h3 { font: 20px "Lilita One"; color: var(--crema); margin: 0 0 2px; }
+  .paso p { margin: 0; font-size: 15px; color: var(--suave); }
+
+  .capturas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border-radius: 14px; box-shadow: 0 6px 0 #05060c88, 0 0 0 3px #2e3449; }
+  figcaption { font: 19px "Lilita One"; color: var(--crema); margin: 10px 4px 0; }
+  figcaption span { display: block; font: 500 15px Fredoka; color: var(--suave); }
+
+  .preguntas .panel { margin-bottom: 10px; }
+  .preguntas h3 { font: 19px "Lilita One"; color: var(--fuego); margin: -8px 0 2px; }
+  .preguntas p { margin: 0 0 -8px; font-size: 15px; }
+
+  .final { text-align: center; }
+  .final .botones { margin: 0 auto; }
+  footer { text-align: center; color: var(--suave); font-size: 14px; padding: 30px 18px 50px; border-top: 1px solid #2a3360; }
+  footer a { margin: 0 8px; }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="arte"></div>
+  <div class="estudio">UN JUEGO DE SEBTRI GAMES</div>
+  <div class="contenido">
+  <div class="logo">Deep<span>heart</span></div>
+  <div class="lema">DUNGEON ROGUELIKE</div>
+  <div class="insignia"><b>BETA CERRADA · ANDROID</b></div>
+  <p class="frase">Baja por una mazmorra que cambia cada partida. Cofres con trampa, jefes que no perdonan y un campamento al que volver.</p>
+  <div class="botones">
+    <a class="btn verde" href="https://groups.google.com/g/deepheart-testers"><span>Apúntate a la beta</span></a>
+    <a class="btn azul" href="https://discord.gg/RzTmw3Uqpc"><span>Únete al Discord</span></a>
+    <small>Gratis. Solo necesitas una cuenta de Google y un Android.</small>
+  </div>
+  </div>
+</header>
+
+<section>
+  <h2>Cómo entrar</h2>
+  <div class="pasos">
+    <div class="panel paso"><div><h3>Únete al grupo</h3><p>Con el botón verde, usando el mismo Gmail de tu móvil.</p></div></div>
+    <div class="panel paso"><div><h3>Acepta la invitación</h3><p>Te llegará el enlace de la prueba en Google Play.</p></div></div>
+    <div class="panel paso"><div><h3>Instala y juega</h3><p>Déjalo instalado al menos 14 días: así Google nos deja publicarlo.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Lo que te espera</h2>
+  <div class="capturas">
+    <figure><img src="mina.jpg" alt="Combate contra ogros en la mina"><figcaption>Arrasa hordas<span>Combos, volteretas y habilidades.</span></figcaption></figure>
+    <figure><img src="trampa.jpg" alt="Un cofre trampa despierta a un ogro"><figcaption>Cada cofre es una apuesta<span>Algunos esconden un guardián.</span></figcaption></figure>
+    <figure><img src="rey.jpg" alt="Pelea contra el Rey Goblin"><figcaption>Jefes que no perdonan<span>Todo ataque se anuncia: cada golpe es una lección.</span></figcaption></figure>
+    <figure><img src="corazon.jpg" alt="El Corazón de la cueva dispara rayos"><figcaption>El Corazón de la cueva<span>Si te atreves a bajar tan hondo.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="preguntas">
+  <h2>Preguntas</h2>
+  <div class="panel"><h3>¿Cuesta algo?</h3><p>No. La beta es gratis y no hay compras dentro por ahora.</p></div>
+  <div class="panel"><h3>¿Necesito internet?</h3><p>No. Se juega sin conexión; los anuncios son siempre opcionales.</p></div>
+  <div class="panel"><h3>¿Está en español?</h3><p>Sí, todo el juego está en español.</p></div>
+  <div class="panel"><h3>¿Qué hago si encuentro un fallo?</h3><p>Cuéntalo en el Discord: cada fallo que encuentras hace el juego mejor.</p></div>
+</section>
+
+<section class="final">
+  <h2>¿Bajas con nosotros?</h2>
+  <div class="botones">
+    <a class="btn verde" href="https://groups.google.com/g/deepheart-testers"><span>Apúntate a la beta</span></a>
+    <a class="btn azul" href="https://discord.gg/RzTmw3Uqpc"><span>Únete al Discord</span></a>
+  </div>
+</section>
+
+<footer>
+  © 2026 SebTri Games ·
+  <a href="../privacidad.html">Privacidad</a>
+  <a href="../terminos.html">Términos</a>
+</footer>
+</body>
+</html>
