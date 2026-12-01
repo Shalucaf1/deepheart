@@ -54,6 +54,11 @@
   .verde { --pieza: url("ui/verde.svg"); --pulsado: url("ui/verde_pulsado.svg"); --tono: #2d5e1f; }
   .azul { --pieza: url("ui/azul.svg"); --pulsado: url("ui/azul_pulsado.svg"); --tono: #134f59; }
   .botones small { color: var(--suave); font-size: 14px; margin-top: 2px; }
+  /* Botón con su número de paso: la misma insignia naranja de «Cómo entrar». */
+  .btn .num { flex: none; width: 34px; height: 34px; margin: -4px 10px 0 -6px; border-radius: 50%;
+              background: radial-gradient(circle at 35% 30%, #ffc27a, #ff9a2a 60%, #c0600c); box-shadow: 0 3px 0 #7e3e06;
+              font: 21px/34px "Lilita One"; color: #fff; text-align: center; -webkit-text-stroke: 5px #7e3e06; paint-order: stroke fill; }
+  .btn:active .num { margin-top: 2px; }
   .botones .aviso { color: var(--crema); font-size: 15px; margin: 0 0 4px; }
 
   section { max-width: 980px; margin: 0 auto; padding: 40px 18px; }
@@ -97,9 +102,9 @@
   <div class="insignia"><b>BETA CERRADA · ANDROID</b></div>
   <p class="frase">Baja por una mazmorra que cambia cada partida. Cofres con trampa, jefes que no perdonan y un campamento al que volver.</p>
   <div class="botones">
-    <a class="btn verde" href="https://play.google.com/apps/testing/com.sebtri.deepheart"><span>Apúntate a la beta</span></a>
-    <a class="btn azul" href="https://groups.google.com/g/deepheart-testers"><span>Grupo de testers</span></a>
-    <p class="aviso">¿Google Play no te deja entrar? Únete antes al grupo de testers con el mismo Gmail de tu móvil.</p>
+    <a class="btn verde" href="https://groups.google.com/g/deepheart-testers"><i class="num">1</i><span>Únete al grupo</span></a>
+    <a class="btn verde" href="https://play.google.com/apps/testing/com.sebtri.deepheart"><i class="num">2</i><span>Apúntate a la beta</span></a>
+    <p class="aviso">Haz los dos pasos en orden y con el mismo Gmail de tu móvil.</p>
     <a class="btn azul" href="https://discord.gg/RzTmw3Uqpc"><span>Únete al Discord</span></a>
     <small>Gratis. Solo necesitas una cuenta de Google y un Android.</small>
   </div>
@@ -109,8 +114,8 @@
 <section>
   <h2>Cómo entrar</h2>
   <div class="pasos">
-    <div class="panel paso"><div><h3>Únete al grupo</h3><p>Con el botón azul «Grupo de testers», usando el mismo Gmail de tu móvil.</p></div></div>
-    <div class="panel paso"><div><h3>Apúntate a la beta</h3><p>Con el botón verde: se abre Google Play y pulsas «Convertirse en tester».</p></div></div>
+    <div class="panel paso"><div><h3>Únete al grupo</h3><p>Con el botón verde 1, usando el mismo Gmail de tu móvil.</p></div></div>
+    <div class="panel paso"><div><h3>Apúntate a la beta</h3><p>Con el botón verde 2: se abre Google Play y pulsas «Convertirse en tester».</p></div></div>
     <div class="panel paso"><div><h3>Instala y juega</h3><p>Déjalo instalado al menos 14 días: así Google nos deja publicarlo.</p></div></div>
   </div>
 </section>
@@ -136,9 +141,9 @@
 <section class="final">
   <h2>¿Bajas con nosotros?</h2>
   <div class="botones">
-    <a class="btn verde" href="https://play.google.com/apps/testing/com.sebtri.deepheart"><span>Apúntate a la beta</span></a>
-    <a class="btn azul" href="https://groups.google.com/g/deepheart-testers"><span>Grupo de testers</span></a>
-    <p class="aviso">¿Google Play no te deja entrar? Únete antes al grupo de testers con el mismo Gmail de tu móvil.</p>
+    <a class="btn verde" href="https://groups.google.com/g/deepheart-testers"><i class="num">1</i><span>Únete al grupo</span></a>
+    <a class="btn verde" href="https://play.google.com/apps/testing/com.sebtri.deepheart"><i class="num">2</i><span>Apúntate a la beta</span></a>
+    <p class="aviso">Haz los dos pasos en orden y con el mismo Gmail de tu móvil.</p>
     <a class="btn azul" href="https://discord.gg/RzTmw3Uqpc"><span>Únete al Discord</span></a>
   </div>
 </section>
