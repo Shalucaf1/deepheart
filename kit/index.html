@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepheart · Kit para creadores</title>
+<meta name="description" content="Todo para compartir la beta de Deepheart, roguelike de acción para Android: enlace, QR, textos, vídeos, capturas y flyers.">
+<meta name="robots" content="noindex">
+<!-- Kit para influencers (maqueta aprobada: tools/ui_provisional/maqueta_kit.html, pieza C).
+     Comparte fuentes, ilustración y piezas con la página de la beta (../beta/). Las descargas
+     (descargas/) no van en git: las arma tools/publicar/generar_kit.py. -->
+<style>
+  @font-face { font-family: "New Rocker"; src: url("../beta/fuentes/NewRocker-Regular.ttf"); }
+  @font-face { font-family: "Lilita One"; src: url("../beta/fuentes/LilitaOne-Regular.ttf"); }
+  @font-face { font-family: "Fredoka"; src: url("../beta/fuentes/Fredoka.ttf"); font-weight: 300 700; }
+  :root { --noche: #0d1226; --crema: #fff4dc; --texto: #dfe3ef; --suave: #a9b3cc; --fuego: #ffab4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--noche); color: var(--texto); font: 500 18px/1.5 Fredoka, system-ui, sans-serif; }
+  a { color: var(--fuego); }
+  .lilita { font-family: "Lilita One"; color: var(--crema); -webkit-text-stroke: 6px var(--noche); paint-order: stroke fill; }
+  .portada { text-align: center; padding: 0 16px 10px;
+             background: linear-gradient(#0d122660, #0d122600 30%, #0d1226e8 88%, var(--noche)),
+                         url("../beta/fondo.jpg") center 22% / cover; min-height: clamp(300px, 52vw, 520px);
+             display: flex; flex-direction: column; justify-content: flex-end; }
+  .estudio { font-size: 14px; letter-spacing: 3px; margin-bottom: auto; padding-top: 18px; }
+  .logo { font-family: "New Rocker"; font-size: clamp(64px, 14vw, 140px); line-height: 1; color: var(--crema);
+          -webkit-text-stroke: clamp(8px, 1.4vw, 13px) var(--noche); paint-order: stroke fill; filter: drop-shadow(0 8px 0 #0009); }
+  .logo span { color: var(--fuego); }
+  .lema { font-size: clamp(18px, 4vw, 32px); letter-spacing: 4px; color: #ffd9a0; }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
+  .gracias { text-align: center; color: var(--crema); font-size: 21px; margin: 12px 0 26px; }
+  h2 { font: 32px "Lilita One"; color: var(--crema); margin: 0 0 12px; -webkit-text-stroke: 6px var(--noche); paint-order: stroke fill; }
+  section { margin-bottom: 34px; }
+  .panel { border: 30px solid transparent; border-image: url("../beta/ui/panel_oscuro.svg") 44 fill / 30px stretch; }
+  .panel > :first-child { margin-top: -8px; }
+  .dos { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+  .dato { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 2px solid #ffffff14; }
+  .dato:last-child { border: 0; }
+  .dato b { color: var(--crema); font-weight: 600; text-align: right; }
+  .enlace { display: flex; gap: 30px; align-items: center; }
+  .ventana { flex: none; width: 280px; height: 280px; border: 40px solid transparent;
+             border-image: url("ui/ventana.svg") 68 fill / 40px stretch; }
+  .ventana img { display: block; width: 100%; height: 100%; border-radius: 8px; }
+  .url { font-size: 24px; color: var(--crema); word-break: break-all; }
+  .botones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Botones del juego (9-slice 28/24/28/30): verde avanzar, azul secundario, amarillo copiar. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 84px; min-width: 200px;
+         padding: 0 6px; text-decoration: none; cursor: pointer; background: none; font: inherit;
+         border-style: solid; border-width: 24px 28px 30px; border-color: transparent;
+         border-image: var(--pieza) 24 28 30 28 fill / 24px 28px 30px stretch; }
+  .btn span { font: 24px "Lilita One"; color: #fff; -webkit-text-stroke: 6px var(--tono); paint-order: stroke fill;
+              margin-top: -4px; white-space: nowrap; }
+  .btn:active { --pieza: var(--pulsado); }
+  .btn:active span { margin-top: 2px; }
+  .verde { --pieza: url("../beta/ui/verde.svg"); --pulsado: url("../beta/ui/verde_pulsado.svg"); --tono: #2d5e1f; }
+  .azul { --pieza: url("../beta/ui/azul.svg"); --pulsado: url("../beta/ui/azul_pulsado.svg"); --tono: #1d3f73; }
+  .amarillo { --pieza: url("ui/amarillo.svg"); --pulsado: url("ui/amarillo_pulsado.svg"); --tono: #7a4a0c; }
+
+  .copiar { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .copiar p { flex: 1; margin: 0; }
+  .copiar .btn { flex: none; min-width: 170px; }
+  .descargas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 16px; }
+  .descargas .btn { width: 100%; }
+  .peso { display: block; text-align: center; color: var(--suave); font-size: 14px; margin: -8px 0 6px; }
+  footer { text-align: center; color: var(--suave); font-size: 15px; padding: 0 16px 30px; }
+
+  @media (max-width: 760px) {
+    .dos { grid-template-columns: 1fr; }
+    .enlace { flex-direction: column; text-align: center; }
+    .botones { justify-content: center; }
+    .copiar { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="estudio lilita">KIT PARA CREADORES · SEBTRI GAMES</div>
+  <div class="logo">Deep<span>heart</span></div>
+  <div class="lema lilita">DUNGEON ROGUELIKE</div>
+</header>
+
+<main>
+  <p class="gracias">¡Gracias por ayudarme a mover la beta! Aquí tienes todo para compartirla.</p>
+
+  <section class="dos">
+    <div class="panel">
+      <h2>Qué es</h2>
+      <p>Un roguelike de acción para Android: bajas por una mazmorra que cambia cada partida, abres cofres que a veces
+      son trampas y te enfrentas a jefes que avisan antes de golpear. Tiene forja, talentos, un campamento al que volver
+      y un jefe secreto. Lo hago yo solo.</p>
+      <p>Ahora está en <b>beta cerrada</b>: necesito 12 testers que lo tengan instalado 14 días para poder publicarlo para todos.</p>
+    </div>
+    <div class="panel">
+      <h2>Datos</h2>
+      <div class="dato"><span>Género</span><b>Roguelike de acción</b></div>
+      <div class="dato"><span>Plataforma</span><b>Android</b></div>
+      <div class="dato"><span>Precio</span><b>Gratis</b></div>
+      <div class="dato"><span>Conexión</span><b>Se juega sin internet</b></div>
+      <div class="dato"><span>Idioma</span><b>Español</b></div>
+      <div class="dato"><span>Estudio</span><b>SebTri Games</b></div>
+    </div>
+  </section>
+
+  <section class="enlace">
+    <div class="ventana"><img src="qr_beta.svg" alt="Código QR de la beta de Deepheart"></div>
+    <div>
+      <h2>El enlace</h2>
+      <div class="url">https://shalucaf1.github.io/deepheart/beta/</div>
+      <div style="color:var(--suave)">Ahí se apuntan a la beta con su Gmail y entran al Discord.</div>
+      <div class="botones">
+        <a class="btn verde" href="../beta/"><span>Abrir la beta</span></a>
+        <button class="btn azul" data-copiar="https://shalucaf1.github.io/deepheart/beta/"><span>Copiar enlace</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Textos para copiar</h2>
+    <div class="panel copiar">
+      <p id="t1">Estoy probando Deepheart, un roguelike de acción para Android hecho por un amigo. Beta gratis: https://shalucaf1.github.io/deepheart/beta/</p>
+      <button class="btn amarillo" data-copiar-de="t1"><span>Copiar</span></button>
+    </div>
+    <div class="panel copiar">
+      <p id="t2">¿Te atreves a abrir este cofre? 👀 Deepheart, beta gratis en Android. Enlace en mi perfil. #roguelike #juegosandroid #juegoindie</p>
+      <button class="btn amarillo" data-copiar-de="t2"><span>Copiar</span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Descargas</h2>
+    <div class="descargas">
+      <div><a class="btn azul" href="descargas/flyer_historia.png" download><span>Flyer historia</span></a><span class="peso">1080 × 1920 · PNG</span></div>
+      <div><a class="btn azul" href="descargas/flyer_cuadrado.png" download><span>Flyer cuadrado</span></a><span class="peso">1080 × 1080 · PNG</span></div>
+      <div><a class="btn azul" href="descargas/capturas.zip" download><span>Capturas</span></a><span class="peso">8 capturas y el destacado · ZIP</span></div>
+      <div><a class="btn azul" href="descargas/icono_y_logo.zip" download><span>Icono y logo</span></a><span class="peso">PNG · ZIP</span></div>
+      <div><a class="btn azul" href="descargas/trailer_vertical.mp4" download><span>Tráiler vertical</span></a><span class="peso">9:16 · MP4</span></div>
+      <div><a class="btn azul" href="https://youtu.be/jdv9F33YJKs"><span>Tráiler en YouTube</span></a><span class="peso">16:9</span></div>
+      <div><a class="btn azul" href="descargas/corto_antes_despues.mp4" download><span>Antes y después</span></a><span class="peso">Vídeo corto · 17 s</span></div>
+      <div><a class="btn azul" href="descargas/corto_cofre.mp4" download><span>Cofre trampa</span></a><span class="peso">Vídeo corto · 13 s</span></div>
+      <div><a class="btn azul" href="descargas/corto_esquiva.mp4" download><span>Esquiva al jefe</span></a><span class="peso">Vídeo corto · 18 s</span></div>
+      <div><a class="btn azul" href="descargas/corto_horda.mp4" download><span>La horda</span></a><span class="peso">Vídeo corto · 16 s</span></div>
+      <div><a class="btn azul" href="descargas/corto_corazon.mp4" download><span>El jefe secreto</span></a><span class="peso">Vídeo corto · 23 s</span></div>
+      <div><a class="btn azul" href="https://discord.gg/RzTmw3Uqpc"><span>Discord</span></a><span class="peso">Para hablar conmigo</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 SebTri Games · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></footer>
+
+<script>
+  // Botones de copiar: el texto del atributo o el del párrafo, y «¡Copiado!» un momento.
+  document.querySelectorAll("[data-copiar], [data-copiar-de]").forEach((b) => {
+    b.addEventListener("click", async () => {
+      const texto = b.dataset.copiar || document.getElementById(b.dataset.copiarDe).textContent.trim();
+      try { await navigator.clipboard.writeText(texto); } catch (e) { return; }
+      const span = b.querySelector("span"), antes = span.textContent;
+      span.textContent = "¡Copiado!";
+      setTimeout(() => (span.textContent = antes), 1400);
+    });
+  });
+</script>
+</body>
+</html>
